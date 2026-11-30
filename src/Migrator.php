@@ -131,6 +131,10 @@ class Migrator
      */
     public function applyPendingMigrations(): array
     {
+        // make sure the state file is loaded before resetting the last batch,
+        // otherwise reading it later would overwrite the reset
+        $this->getApplied();
+
         // reset list of applied migrations
         $this->lastBatch = [];
 
