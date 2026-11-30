@@ -42,7 +42,7 @@ abstract class TestCase extends BaseTestCase
      * Creates a fresh Kirby instance (and CLI instance) inside the temp directory
      *
      * @param array<string, mixed> $options
-     * @param Plugin[] $plugins
+     * @param array<Plugin|\Kirby\Cms\Plugin> $plugins
      */
     protected function createApp(array $options = [], array $plugins = []): App
     {
@@ -56,7 +56,7 @@ abstract class TestCase extends BaseTestCase
         ]);
 
         // always overwrite the static plugin registry so tests don’t leak into each other
-        $plugins = array_combine(array_map(fn (Plugin $plugin) => $plugin->name(), $plugins), $plugins);
+        $plugins = array_combine(array_map(fn ($plugin) => $plugin->name(), $plugins), $plugins);
         $this->app->plugins($plugins);
 
         $this->cli = new CLI();
@@ -71,12 +71,18 @@ abstract class TestCase extends BaseTestCase
     /**
      * @param array<string, mixed> $extends
      */
-    protected function createPlugin(string $name, array $extends, ?string $root = null): Plugin
+    protected function createPlugin(string $name, array $extends, ?string $root = null): Plugin|\Kirby\Cms\Plugin
     {
         $root ??= $this->tmp . '/site/plugins/' . str_replace('/', '-', $name);
         Dir::make($root);
 
-        return new Plugin(name: $name, extends: $extends, root: $root);
+        // Kirby 5+
+        if (class_exists(Plugin::class)) {
+            return new Plugin(name: $name, extends: $extends, root: $root);
+        }
+
+        // Kirby 4 expects the root inside the extends array
+        return new \Kirby\Cms\Plugin($name, [...$extends, 'root' => $root]);
     }
 
     protected function migrator(): Migrator
