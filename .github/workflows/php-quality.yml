@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kirby: ['^5.0', '^6.0']
+        kirby: ['^4.7', '^5.0', '^6.0']
 
     steps:
       - name: Checkout code
