@@ -9,6 +9,14 @@ Use cases are **database migrations** for your SQL database, **migrating content
 
 You can also create migrations for your own plugins. See the [Migrations for Plugins](#migrations-for-plugins) section for more details.
 
+## Requirements
+
+This plugin supports the following Kirby versions:
+
+- Kirby 4
+- Kirby 5
+- Kirby 6
+
 ## Kirby CLI
 
 This plugin uses the [Kirby CLI](https://github.com/getkirby/cli) to run migrations.
