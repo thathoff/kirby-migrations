@@ -25,3 +25,6 @@ jobs:
 
       - name: Run PHPCS
         run: vendor/bin/phpcs
+
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit
